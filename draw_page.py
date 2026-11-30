@@ -740,8 +740,8 @@ def draw_world(d, ox, oy, bw, bh, pins):
 
 # ---------------------------------------------------------------- the day's data
 TITLE_LINE = "Sunday 29 November 2026"
-SUB_LINE = ("Spain swings right · Pakistan sends troops to Saudi Arabia · "
-            "Two tankers hit mines in Hormuz")
+SUB_LINE = ("Two tankers hit mines in Hormuz · Spain swings right · "
+            "Pakistan sends troops to Saudi Arabia")
 TOP_LINE = ("THE WORLD IN ONE DAY · 36 STORIES · 8 REGIONS · 12 FIELDS · "
             "ALL FIRST REPORTED ON SUNDAY 29 NOVEMBER 2026")
 
@@ -759,11 +759,11 @@ FIELD_COUNTS = [
 ]
 
 BIG_NUMBERS = [
+    ("2M+", "barrels on supertanker hit by a mine in Hormuz"),
     ("186", "seats for PP+Vox in Spain (176 needed)"),
     ("79%", "turnout in Spain, highest since 1982"),
     ("1,017", "drones Russia says it downed overnight"),
     ("3M", "rials per dollar — record low for Iran's currency"),
-    ("2M+", "barrels on supertanker hit by a mine in Hormuz"),
 ]
 
 DAY_EVENTS = [
@@ -778,25 +778,7 @@ DAY_EVENTS = [
 ]
 
 TOP_STORIES = [
-    {"no": 1, "where": "MADRID", "grade": "O", "scene": "ballot_sash",
-     "stamp": "186 SEATS", "geo": (-3.70, 40.42), "credit": "Reuters",
-     "head": "Spain swings right as PP and Vox win a majority",
-     "body": ("PP 134 seats, Vox 52; their 186-seat bloc clears the 176 "
-              "needed. Turnout ~79%, the highest since 1982. Sánchez "
-              "concedes; Feijóo set to lead, Vox in national government "
-              "for the first time since Franco."),
-     "stakes": ("Europe's biggest election upset of the year hands the far "
-                "right a share of power in a major EU state.")},
-    {"no": 2, "where": "ISLAMABAD / JEDDAH", "grade": "O", "scene": "troops",
-     "stamp": "TROOPS SENT", "geo": (73.06, 33.72), "credit": "AP / Reuters",
-     "head": "Pakistan sends troops to defend Saudi Arabia",
-     "body": ("Pakistan's military says it will deploy troops under the "
-              "Mecca defence pact after Houthi strikes on Jeddah. Numbers "
-              "undisclosed; the coalition says it downed three cruise "
-              "missiles and a drone."),
-     "stakes": ("The first deployment under the August pact turns a paper "
-                "alliance into a real front line.")},
-    {"no": 3, "where": "STRAIT OF HORMUZ", "grade": "R", "scene": "tanker",
+    {"no": 1, "where": "STRAIT OF HORMUZ", "grade": "R", "scene": "tanker",
      "stamp": "2 TANKERS HIT", "geo": (56.27, 26.57), "credit": "Tasnim / Reuters",
      "head": "Iran says two tankers hit mines in the strait",
      "body": ("Tehran says a supertanker carrying 2M+ barrels exploded "
@@ -805,6 +787,24 @@ TOP_STORIES = [
               "vessel is named."),
      "stakes": ("Unverified, but any mine in Hormuz moves oil prices and "
                 "navies within hours.")},
+    {"no": 2, "where": "MADRID", "grade": "O", "scene": "ballot_sash",
+     "stamp": "186 SEATS", "geo": (-3.70, 40.42), "credit": "Reuters",
+     "head": "Spain swings right as PP and Vox win a majority",
+     "body": ("PP 134 seats, Vox 52; their 186-seat bloc clears the 176 "
+              "needed. Turnout ~79%, the highest since 1982. Sánchez "
+              "concedes; Feijóo set to lead, Vox in national government "
+              "for the first time since Franco."),
+     "stakes": ("Europe's biggest election upset of the year hands the far "
+                "right a share of power in a major EU state.")},
+    {"no": 3, "where": "ISLAMABAD / JEDDAH", "grade": "O", "scene": "troops",
+     "stamp": "TROOPS SENT", "geo": (73.06, 33.72), "credit": "AP / Reuters",
+     "head": "Pakistan sends troops to defend Saudi Arabia",
+     "body": ("Pakistan's military says it will deploy troops under the "
+              "Mecca defence pact after Houthi strikes on Jeddah. Numbers "
+              "undisclosed; the coalition says it downed three cruise "
+              "missiles and a drone."),
+     "stakes": ("The first deployment under the August pact turns a paper "
+                "alliance into a real front line.")},
 ]
 
 MID_STORIES = [
