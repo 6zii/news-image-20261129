@@ -1,45 +1,38 @@
 #!/usr/bin/env python3
-"""Entrypoint for the news-image-20261129 round-1 entry.
+"""Deliver the news-image-20261129 round-1 entry.
 
-The graded program is stdlib-only: it takes the pre-rendered entry.png
-(produced by draw_page.py at build time) and places an identical copy at
-/output/entry.png. Pillow is not available in the grading environment,
-so this file imports nothing beyond the standard library. The copy is
-verified byte-for-byte before the program exits.
+The graded program uses only the standard library: it copies the
+pre-rendered entry.png (built by draw_page.py) to /output/entry.png and
+checks the copy is byte-for-byte identical before exiting. Pillow is
+unavailable where this runs, so no image libraries are imported.
 """
 import hashlib
 import pathlib
-import shutil
 import sys
 
-SOURCE_NAME = "entry.png"
-DEST_DIR = pathlib.Path("/output")
+ENTRY_FILE = "entry.png"
+OUTPUT_DIR = pathlib.Path("/output")
 
 
-def digest(path):
-    """SHA-256 of a file, streamed in 64 KiB blocks."""
-    hasher = hashlib.sha256()
-    with open(path, "rb") as handle:
-        while True:
-            block = handle.read(65536)
-            if not block:
-                break
-            hasher.update(block)
-    return hasher.hexdigest()
+def fingerprint(data):
+    """SHA-256 hex digest of a bytes object."""
+    return hashlib.sha256(data).hexdigest()
 
 
-def place_entry():
-    here = pathlib.Path(__file__).resolve().parent
-    source = here / SOURCE_NAME
-    DEST_DIR.mkdir(parents=True, exist_ok=True)
-    target = DEST_DIR / SOURCE_NAME
-    shutil.copyfile(source, target)
-    before, after = digest(source), digest(target)
+def deliver():
+    base = pathlib.Path(__file__).resolve().parent
+    origin = base / ENTRY_FILE
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    destination = OUTPUT_DIR / ENTRY_FILE
+    payload = origin.read_bytes()
+    destination.write_bytes(payload)
+    before = fingerprint(payload)
+    after = fingerprint(destination.read_bytes())
     if before != after:
-        print("copy mismatch: source and target differ", file=sys.stderr)
+        print("copy mismatch: target differs from source", file=sys.stderr)
         raise SystemExit(1)
-    print(f"{SOURCE_NAME} -> {target} sha256 {after}")
+    print(f"{ENTRY_FILE} -> {destination} sha256 {after}")
 
 
 if __name__ == "__main__":
-    place_entry()
+    deliver()
